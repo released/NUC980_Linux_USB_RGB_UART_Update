@@ -2,7 +2,7 @@
 
 [English](README.en.md) · [完整安裝與測試](docs/INSTALLATION.md) · [UART 協定](docs/UART_PROTOCOL.md)
 
-[自製 RGB 命令、換色與效果](docs/INSTALLATION.md#rgb-command-list) · [官方命令](docs/INSTALLATION.md#vendor-command-list) · [RD Linux 原始碼](docs/INSTALLATION.md#linux-rd-source)
+[自製 RGB 命令、換色與效果](docs/INSTALLATION.md#rgb-command-list) · [官方命令](docs/INSTALLATION.md#vendor-command-list) · [Linux 端原始碼](docs/INSTALLATION.md#linux-source)
 
 [USB 逐 byte 格式、RGB 與亮度](docs/USB_RGB_PROTOCOL.md)
 
@@ -101,8 +101,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/import_release.ps1 -
 - 此 UART 入口更新單一 `m032_rgb_usb` ELF，不更新 Kernel、DTB、bootloader、函式庫或接收服務。
 - UART 提供傳輸校驗，沒有簽章驗證或加密；此維護介面使用受信任的主機與程式檔案。
 - CLI 的基本效果與檔案 pattern 播放是不同入口；現有檔案播放工具仍使用 hidraw。
-- 新產品採 16 MiB Kernel 分區，需使用同次產生的 environment／DTB／映像組。
-  原 12 MiB 配置的檔案不能混用。
+- 本範例採 16 MiB Kernel 分區，需使用同次產生的 environment／DTB／映像組。
+  容量計算、DTS 與開機參數對應見[分區教學](docs/INSTALLATION.md#flash-partition-tutorial)。
 - ARM 編譯、PC 端檢查、實際 UART 更新與 LED 驗證分別判定；新產品映像與 UART 路徑需實機確認。
 
 依據 [NUC980 BSP](https://github.com/OpenNuvoton/buildroot_2024)、

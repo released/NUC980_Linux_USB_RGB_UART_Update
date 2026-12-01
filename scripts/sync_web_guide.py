@@ -16,6 +16,14 @@ projections=(
     ('USB_RGB_PROTOCOL.md','usb-protocol.md','[指南首頁](index.html) · [上一章：產品映像與 RGB 控制](product-uart.html)')
 )
 images=set()
+layout_source=root/'board/chili/layout.json'
+layout_target=topic/'contracts/chili-layout.json'
+if a.check:
+    if not layout_target.is_file() or layout_target.read_bytes()!=layout_source.read_bytes():
+        raise SystemExit('Website Chili layout differs from the canonical source.')
+else:
+    layout_target.parent.mkdir(parents=True,exist_ok=True)
+    layout_target.write_bytes(layout_source.read_bytes())
 for source_name,target_name,navigation in projections:
     source=(root/'docs'/source_name).read_text(encoding='utf-8')
     assets=sorted(set(re.findall(r'!\[[^\]]*\]\(\.\./assets/(rgb-(?:command|vendor)-logs/[a-z0-9-]+\.jpg)\)',source)))
@@ -42,4 +50,4 @@ for source_name,target_name,navigation in projections:
             raise SystemExit('Website guide differs from the canonical source: '+source_name)
     else:
         target.write_text(text,encoding='utf-8')
-print('PASS '+str(len(projections))+' canonical guide and '+str(len(images))+' image projections'+(' (read-only)' if a.check else ''))
+print('PASS '+str(len(projections))+' canonical guide, Chili layout and '+str(len(images))+' image projections'+(' (read-only)' if a.check else ''))

@@ -10,7 +10,7 @@ An explicit `custom` or `vendor` selection and an exact report-descriptor check
 precede every LED operation. A protocol mismatch sends no LED command.
 
 The [command reference (繁體中文)](../docs/INSTALLATION.md#rgb-command-list)
-includes color examples, separate vendor mode values and the Linux source map for RD.
+includes color examples, separate vendor mode values and the Linux source map.
 
 ## Build on Ubuntu with the existing NUC980 BSP
 

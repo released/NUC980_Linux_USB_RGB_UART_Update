@@ -2,7 +2,7 @@
 
 [繁體中文](README.md) · [Installation](docs/INSTALLATION.md) · [UART protocol](docs/UART_PROTOCOL.md)
 
-[Custom RGB commands (繁體中文)](docs/INSTALLATION.md#rgb-command-list) · [Vendor commands](docs/INSTALLATION.md#vendor-command-list) · [Linux source for RD](docs/INSTALLATION.md#linux-rd-source)
+[Custom RGB commands (繁體中文)](docs/INSTALLATION.md#rgb-command-list) · [Vendor commands](docs/INSTALLATION.md#vendor-command-list) · [Linux source](docs/INSTALLATION.md#linux-source)
 
 [USB byte layouts, RGB and brightness (繁體中文)](docs/USB_RGB_PROTOCOL.md)
 
@@ -47,7 +47,8 @@ On Windows, `scripts/import_release.ps1 -SourceDirectory <shared-release-folder>
 verifies the complete checksum set and copies it into a new dedicated
 `build/releases/nuwriter-TIMESTAMP/` directory. Both tools select files there.
 The product uses a 16 MiB Kernel partition; use its matching environment, DTB and
-images together, rather than files from a 12 MiB layout.
+images together. The [partition tutorial (繁體中文)](docs/INSTALLATION.md#flash-partition-tutorial)
+explains capacity, boundaries, DTS and boot parameters.
 
 Chili UART4 wiring is J2 pin10/PC9 TX to adapter RX, pin11/PC10 RX to adapter TX,
 and pin12 GND. Use 3.3V TTL, 115200 8N1, no flow control. Do not connect adapter
