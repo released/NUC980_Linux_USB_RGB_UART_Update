@@ -1,0 +1,15 @@
+#!/bin/sh
+# BusyBox init respawns this foreground service; UART0 remains the console.
+set -eu
+mountpoint=/mnt/mtdblock3
+mkdir -p "$mountpoint"
+while ! awk -v p="$mountpoint" '$2==p && $3=="jffs2" {found=1} END {exit !found}' /proc/mounts; do
+    block=$(awk '$4=="\"rootfs\"" {gsub(":","",$1);sub("mtd","",$1);print "/dev/mtdblock"$1}' /proc/mtd)
+    if [ -n "$block" ]; then
+        mount -t jffs2 "$block" "$mountpoint" || sleep 3
+    else
+        echo 'Application updater: rootfs MTD partition unavailable.' >&2
+        sleep 3
+    fi
+done
+exec /usr/sbin/nu_uart_updated --device /dev/ttyS4 --root "$mountpoint/rgb-host" --seed /usr/lib/rgb-host/m032_rgb_usb

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+ <ItemGroup Label="ProjectConfigurations">
+  <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+ </ItemGroup>
+ <PropertyGroup Label="Globals"><ProjectGuid>{C12D1BA2-918C-4BCA-A16D-3DD6CD467B54}</ProjectGuid><RootNamespace>NUC980AppUpdater</RootNamespace><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion></PropertyGroup>
+ <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+ <PropertyGroup Label="Configuration"><ConfigurationType>Application</ConfigurationType><PlatformToolset>v143</PlatformToolset><UseOfMfc>Static</UseOfMfc><CharacterSet>Unicode</CharacterSet><UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries></PropertyGroup>
+ <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+ <PropertyGroup><GenerateManifest>false</GenerateManifest><EmbedManifest>false</EmbedManifest><OutDir>$(ProjectDir)build\</OutDir><OutDir Condition="'$(Configuration)'=='Debug'">$(ProjectDir)build\debug\</OutDir><IntDir>$(ProjectDir)build\obj\$(Platform)\$(Configuration)\</IntDir><TargetName>NUC980AppUpdater</TargetName></PropertyGroup>
+ <ItemDefinitionGroup>
+  <ClCompile><WarningLevel>Level4</WarningLevel><TreatWarningAsError>true</TreatWarningAsError><PrecompiledHeader>NotUsing</PrecompiledHeader><LanguageStandard>stdcpp17</LanguageStandard><LanguageStandard_C>stdc11</LanguageStandard_C><RuntimeLibrary>MultiThreaded</RuntimeLibrary><RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebug</RuntimeLibrary><PreprocessorDefinitions>UNICODE;_UNICODE;NOMINMAX;_WIN32_WINNT=0x0A00;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions><AdditionalIncludeDirectories>$(ProjectDir)build\generated;$(ProjectDir)shared;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
+  <ResourceCompile><AdditionalIncludeDirectories>$(ProjectDir)build\generated;$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ResourceCompile>
+  <Link><SubSystem>Windows</SubSystem><GenerateManifest>false</GenerateManifest><AdditionalDependencies>comctl32.lib;%(AdditionalDependencies)</AdditionalDependencies><GenerateDebugInformation>true</GenerateDebugInformation><ProgramDatabaseFile>$(IntDir)NUC980AppUpdater.pdb</ProgramDatabaseFile></Link>
+ </ItemDefinitionGroup>
+ <ItemGroup><ClCompile Include="src\App.cpp"/><ClCompile Include="src\MainWindow.cpp"/><ClCompile Include="src\SerialClient.cpp"/><ClCompile Include="src\Settings.cpp"/><ClCompile Include="shared\update_protocol.c"/><ClCompile Include="shared\sha256.c"/></ItemGroup>
+ <ItemGroup><ResourceCompile Include="src\version.rc"/></ItemGroup>
+ <ItemGroup><Image Include="assets\app.ico"/></ItemGroup>
+ <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

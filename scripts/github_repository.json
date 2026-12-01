@@ -1,0 +1,9 @@
+{
+  "publication_enabled": true,
+  "repository": "released/NUC980_Linux_USB_RGB_UART_Update",
+  "visibility": "PUBLIC",
+  "branch": "main",
+  "readme_title": "Linux USB RGB 控制與 UART 應用程式更新",
+  "identity_files": ["README.md", "LinuxHost/Makefile", "linux/updater/main.c", "NUC980AppUpdater.vcxproj"],
+  "delivery_files": []
+}

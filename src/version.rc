@@ -1,0 +1,28 @@
+#include <winver.h>
+#include "tool_build_identity.h"
+#include "resource.h"
+IDI_APP_ICON ICON "../assets/app.ico"
+1 VERSIONINFO
+ FILEVERSION TOOL_BUILD_VERSION_NUMERIC
+ PRODUCTVERSION TOOL_BUILD_VERSION_NUMERIC
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0
+ FILEOS 0x40004L
+ FILETYPE 1
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904b0"
+  BEGIN
+   VALUE "FileDescription", "UART Application Updater"
+   VALUE "FileVersion", TOOL_BUILD_VERSION_W
+   VALUE "ProductName", "Linux USB RGB UART Update"
+   VALUE "ProductVersion", TOOL_BUILD_VERSION_W
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x409, 1200
+ END
+END
+1 24 "app.manifest"

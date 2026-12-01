@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+root=/mnt/mtdblock3/rgb-host
+read -r current previous < "$root/active"
+case "$current" in ''|*[!0-9a-f]*) echo 'Invalid application version state.' >&2; exit 1;; esac
+[ "${#current}" -eq 64 ] || exit 1
+exec "$root/versions/$current/m032_rgb_usb" "$@"

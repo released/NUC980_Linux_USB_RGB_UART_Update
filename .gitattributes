@@ -1,0 +1,9 @@
+* text=auto
+*.sh text eol=lf
+board/chili/nu-update-start text eol=lf
+board/chili/m032_rgb_usb text eol=lf
+*.py text eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.ico binary

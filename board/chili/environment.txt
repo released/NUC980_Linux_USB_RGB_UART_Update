@@ -1,0 +1,12 @@
+baudrate=115200
+bootdelay=3
+stdin=serial
+stdout=serial
+stderr=serial
+bootargs=root=/dev/ram0 console=ttyS0,115200n8 rdinit=/sbin/init mem=64M lpj=744448
+fdt_high=0xffffffff
+setspi=sf probe 0 30000000
+loadkernel=sf read 0x00007fc0 0x00200000 0x01000000
+loaddtb=sf read 0x03000000 0x01200000 0x00010000
+bootlinux=bootm 0x00007fc0 - 0x03000000
+bootcmd=run setspi loadkernel loaddtb bootlinux
