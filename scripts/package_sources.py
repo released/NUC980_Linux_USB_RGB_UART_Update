@@ -17,6 +17,10 @@ REQUIRED_DOCUMENT_IMAGES.update({
         '08-breathing-red-repeat','09-strobe-red','10-wave','11-rainbow','12-off')
 })
 REQUIRED_DOCUMENT_FILES={'docs/INSTALLATION.md','docs/USB_RGB_PROTOCOL.md'}
+REQUIRED_DOCUMENT_IMAGES.update({
+    'assets/m032-clock-porting/'+name+'.png' for name in (
+        '01-disable-pll','02-spi0-hirc','03-data-flash-one-page')
+})
 EXPLICIT_SOURCE_FILES.update(REQUIRED_DOCUMENT_IMAGES)
 REQUIRED_BUILD_INPUTS={
     'NUC980AppUpdater.vcxproj', 'VERSION', 'assets/app.ico', 'src/resource.h',

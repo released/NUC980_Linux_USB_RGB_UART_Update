@@ -73,10 +73,18 @@ class SourcePackage(unittest.TestCase):
         self.assertFalse(output.exists())
 
     def test_missing_document_image_stops_before_output(self):
-        image=sorted(packager.REQUIRED_DOCUMENT_IMAGES)[0]
+        image='assets/rgb-command-logs/01-static-red.jpg'
         (self.extracted/image).unlink()
         output=self.work/'incomplete-image-delivery'
         with self.assertRaisesRegex(RuntimeError,'01-static-red.jpg'):
+            packager.package(self.extracted,output)
+        self.assertFalse(output.exists())
+
+    def test_missing_clock_porting_image_stops_before_output(self):
+        image='assets/m032-clock-porting/02-spi0-hirc.png'
+        (self.extracted/image).unlink()
+        output=self.work/'incomplete-clock-image-delivery'
+        with self.assertRaisesRegex(RuntimeError,'02-spi0-hirc.png'):
             packager.package(self.extracted,output)
         self.assertFalse(output.exists())
 

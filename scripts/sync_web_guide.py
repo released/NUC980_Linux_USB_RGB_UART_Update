@@ -26,7 +26,7 @@ else:
     layout_target.write_bytes(layout_source.read_bytes())
 for source_name,target_name,navigation in projections:
     source=(root/'docs'/source_name).read_text(encoding='utf-8')
-    assets=sorted(set(re.findall(r'!\[[^\]]*\]\(\.\./assets/(rgb-(?:command|vendor)-logs/[a-z0-9-]+\.jpg)\)',source)))
+    assets=sorted(set(re.findall(r'!\[[^\]]*\]\(\.\./assets/((?:rgb-(?:command|vendor)-logs/[a-z0-9-]+\.jpg|m032-clock-porting/[a-z0-9-]+\.png))\)',source)))
     for name in assets:
         original=root/'assets'/name
         projected=topic/'assets'/name
@@ -40,7 +40,7 @@ for source_name,target_name,navigation in projections:
                 projected.write_bytes(data)
         images.add(name)
     text=source.replace('[USB 測試指南](../LinuxHost/QUICKSTART.md)','[USB 協定與操作](libusb.html)')
-    for folder in ('rgb-command-logs','rgb-vendor-logs'):
+    for folder in ('rgb-command-logs','rgb-vendor-logs','m032-clock-porting'):
         text=text.replace('../assets/'+folder+'/','assets/'+folder+'/')
     text=text.replace('(USB_RGB_PROTOCOL.md','(usb-protocol.html').replace('(INSTALLATION.md','(product-uart.html')
     text=navigation+'\n\n<a id="article_top"></a>\n\n'+text+'\n[回到指南首頁](index.html)\n'
