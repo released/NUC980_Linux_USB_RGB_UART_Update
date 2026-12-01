@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import subprocess
+import struct
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -17,6 +18,24 @@ TEXT_SUFFIXES = {'.c', '.h', '.cpp', '.md', '.py', '.ps1', '.json', '.bat', '.sh
                  '.txt', '.rc', '.manifest', '.vcxproj'}
 PRIVATE = re.compile(r'(^|/)(internal|build|__pycache__|\.git|\.vs|logs|tmp)(/|$)')
 SECRET = re.compile(r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|sk-(?:proj-)?[A-Za-z0-9_-]{24,}')
+GUI_PATH = 'build/NUC980AppUpdater.exe'
+
+
+def check_gui_delivery(data, manifest, version):
+    if (manifest['path'] != GUI_PATH or manifest['version'] != version or
+            manifest['bytes'] != len(data) or
+            manifest['sha256'] != hashlib.sha256(data).hexdigest()):
+        raise RuntimeError('GUI delivery identity differs from its published manifest')
+    if len(data) < 256 or data[:2] != b'MZ':
+        raise RuntimeError('GUI delivery is not a PE executable')
+    pe = struct.unpack_from('<I', data, 0x3c)[0]
+    if pe + 96 > len(data) or data[pe:pe+4] != b'PE\0\0':
+        raise RuntimeError('Invalid GUI PE header')
+    machine = struct.unpack_from('<H', data, pe + 4)[0]
+    magic = struct.unpack_from('<H', data, pe + 24)[0]
+    subsystem = struct.unpack_from('<H', data, pe + 24 + 68)[0]
+    if (machine, magic, subsystem) != (0x8664, 0x20b, 2):
+        raise RuntimeError('GUI delivery must be a Windows x64 GUI executable')
 
 
 def selected_files():
@@ -30,16 +49,25 @@ def inspect():
     names = selected_files()
     if not names:
         raise RuntimeError('No public source files selected')
+    delivery = json.loads((ROOT / 'scripts/gui_delivery.json').read_text(encoding='utf-8'))
+    version = (ROOT / 'VERSION').read_text(encoding='ascii').strip()
+    if GUI_PATH not in names:
+        raise RuntimeError('The ready-to-run GUI delivery is missing')
     for name in names:
         path = ROOT / name
         parts = Path(name).parts
-        if PRIVATE.search(name) or (len(parts) == 1 and name not in TOP_FILES):
+        gui = name == GUI_PATH
+        if not gui and (PRIVATE.search(name) or (len(parts) == 1 and name not in TOP_FILES)):
             raise RuntimeError('Unreviewed public path: ' + name)
-        if len(parts) > 1 and parts[0] not in FOLDERS:
+        if not gui and len(parts) > 1 and parts[0] not in FOLDERS:
             raise RuntimeError('Unreviewed public directory: ' + name)
         if not path.is_file() or path.is_symlink() or any(p.is_symlink() for p in path.parents):
             raise RuntimeError('Missing or indirect source file: ' + name)
         data = path.read_bytes()
+        if gui:
+            check_gui_delivery(data, delivery, version)
+            records.append({'path': name, 'sha256': delivery['sha256'], 'bytes': len(data)})
+            continue
         if len(data) > 10 * 1024 * 1024 or data.startswith((b'\x7fELF', b'MZ')):
             raise RuntimeError('Build output or oversized file selected: ' + name)
         binary = path.suffix.lower() in {'.png', '.jpg', '.ico'}

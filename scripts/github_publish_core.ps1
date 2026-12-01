@@ -135,7 +135,7 @@ function Get-PublishExclusion([string]$Path, [bool]$Tracked, $DeliveryFiles) {
     }
     if ($Path -match '(^|/)(\.git|\.vs|\.agents|\.codex|\.claude|\.aws|\.venv|venv|node_modules|__pycache__|captures|recordings|sessions|logs|private|tmp|artifacts)(/|$)' -or
         $Path -match '^firmware/build/' -or $Path -match '(^|/)(obj|verify|verify_obj|CMakeFiles|x64|Debug|Release)(/|$)') { return 'local/generated directory' }
-    if ($Tracked -and $Path -in $DeliveryFiles) { return '' }
+    if ($Path -in $DeliveryFiles) { return '' }
     if ($Path -match '^build/' -and $Path -notin @('build/.gitkeep','build/README.md')) { return 'unreviewed build output' }
     if ($Path -match '(?i)\.(obj|o|pch|idb|pdb|ilk|res|iobj|ipdb|tlog|lastbuildstate|pyc|pyo|db|sqlite|sqlite3|log|jsonl|dmp|bin|uf2|elf|hex|map|dis|exe|dll|lib|zip|7z)$') { return 'runtime/compiler/image/archive payload' }
     if ($Path -match '(^|/)(auth\.json|credentials[^/]*|secrets?\.[^/]+|\.env(?:\.[^/]+)?|github_push\.local\.psd1)$') { return 'personal configuration / credentials' }

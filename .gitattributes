@@ -7,3 +7,4 @@ board/chili/m032_rgb_usb text eol=lf
 *.png binary
 *.jpg binary
 *.ico binary
+build/NUC980AppUpdater.exe binary

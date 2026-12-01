@@ -60,7 +60,8 @@
 # tests/fixtures source and required runtime assets. Do not ignore all *.md,
 # docs/, tests/ or build/. Merge compiler intermediates separately.
 
-/build/
+/build/*
+!/build/NUC980AppUpdater.exe
 /build-debug/
 /linux/rgb/m032_rgb_usb
 /linux/rgb/m032_rgb_host

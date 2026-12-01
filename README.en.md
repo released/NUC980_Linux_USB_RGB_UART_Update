@@ -25,7 +25,13 @@ set, including the Linux update receiver. Subsequent UART updates replace only
 the application; Kernel, DTB, bootloader, receiver and libraries remain outside
 this update protocol.
 
-Build the GUI with `scripts\build_release_mfc.bat`. Run it from
+For direct use, [download the complete project ZIP including the EXE](https://github.com/released/NUC980_Linux_USB_RGB_UART_Update/archive/refs/heads/main.zip),
+extract it to a writable directory and run `build/NUC980AppUpdater.exe` on Windows 10/11 x64.
+Visual Studio is not required for the prebuilt GUI. A [standalone EXE download](https://github.com/released/NUC980_Linux_USB_RGB_UART_Update/raw/refs/heads/main/build/NUC980AppUpdater.exe)
+and [version/SHA256 manifest](scripts/gui_delivery.json) are also available.
+Install the Chili receiver and connect UART4 before selecting a COM port and using **Query device**.
+
+Build the GUI from source with `scripts\build_release_mfc.bat`. Run it from
 `build/NUC980AppUpdater.exe`; preferences use `build/INI/user_config.ini`.
 Startup never opens a port or repeats an update automatically.
 

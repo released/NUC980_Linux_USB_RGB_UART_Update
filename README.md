@@ -46,6 +46,17 @@ version」可選回上一版，亦於下一次執行生效。
 
 ## 建置入口
 
+### 直接執行 Windows 工具
+
+1. [下載完整專案 ZIP（含 EXE）](https://github.com/released/NUC980_Linux_USB_RGB_UART_Update/archive/refs/heads/main.zip)，並解壓縮到可寫入的資料夾。
+2. 執行 `build/NUC980AppUpdater.exe`。Windows 10／11 x64 可直接使用，不需要先安裝 Visual Studio 或自行編譯。
+3. 初次開啟會建立 `build/INI/user_config.ini`。完成 Chili 接收服務安裝及 UART4 接線後，選擇 COM 埠並按 **Query device**。
+
+只需要程式時，可[直接下載 NUC980AppUpdater.exe](https://github.com/released/NUC980_Linux_USB_RGB_UART_Update/raw/refs/heads/main/build/NUC980AppUpdater.exe)。
+版本、檔案大小與 SHA256 記錄於 [GUI 交付資訊](scripts/gui_delivery.json)。
+
+### 從原始碼建置
+
 原始碼：[NUC980_Linux_USB_RGB_UART_Update](https://github.com/released/NUC980_Linux_USB_RGB_UART_Update)。
 
 ```sh

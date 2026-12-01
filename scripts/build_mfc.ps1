@@ -29,3 +29,6 @@ foreach($mode in $configurations) {
     if(!(Test-Path -LiteralPath $exe)) { throw 'Formal output missing.' }
     Write-Host ('Built '+$exe+' '+$version)
 }
+if($configurations -contains 'Release') {
+    & (Join-Path $PSScriptRoot 'update_gui_delivery.ps1')
+}
